@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Machine Learning model artifacts
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+*.ckpt
+*.pkl
+*.joblib
+
+# Raw datasets
+**/datasets/raw/
+**/datasets/processed/
+**/data/raw/
+**/data/processed/
+
+# Training and experiment outputs
+runs/
+wandb/
+mlruns/
+checkpoints/
+
+# Runtime outputs
+outputs/
+logs/
+evidence/
+snapshots/
+*.log
+*.jsonl
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases
+*.db
+*.sqlite3
+
+# IoT build artifacts
+.pio/
+*.bin
+*.elf
+*.hex
