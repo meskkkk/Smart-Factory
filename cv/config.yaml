@@ -1,0 +1,38 @@
+# PPE detector v0.5.0: settings the app should read instead of hard-coding them.
+# Every value here is explained in README.md (section in brackets).
+
+model:                                # [2]
+  name: ppe_detector
+  version: 0.5.0
+  path: ppe_detector_v5.pt            # Ultralytics YOLOv8n weights, relative to this file
+  imgsz: 640                          # inference size; the model was trained at 640
+  iou_nms: 0.5                        # NMS IoU passed to model.predict(iou=...)
+  classes: {0: person, 1: helmet, 2: vest}
+
+thresholds:                           # [3] drop detections below `min`;
+  person: {min: 0.35}                 #     PPE between `min` and `confirm` = "uncertain"
+  helmet: {min: 0.25, confirm: 0.45}
+  vest:   {min: 0.25, confirm: 0.45}
+
+association:                          # [4] fractions of the person box height h / width w
+  head_region:  {top: -0.20, bottom: 0.30, side_pad: 0.15}
+  torso_region: {top: 0.10,  bottom: 0.80, side_pad: 0.05}
+  min_overlap_helmet: 0.5             # share of helmet box inside the head region
+  min_overlap_vest: 0.5               # share of vest box inside the person box
+  max_helmet_width: 1.3               # helmet wider than 1.3 x person width can't be that person's
+  ambiguity_margin: 0.15              # two people match one item within this score margin -> uncertain
+  min_person_height: 48               # px; shorter people are too small to judge -> uncertain
+  edge_margin: 4                      # px; person box touching the top edge -> head may be cut off
+
+video:                                # [6]
+  frame_stride: 2                     # run the model on every 2nd frame
+  persist_frames: 5                   # a non-compliant status must hold 5 processed frames
+  cooldown_s: 30                      # don't repeat the same (track, status) event within 30 s
+  track_iou: 0.3                      # IoU needed to continue a track
+  track_max_missed: 15                # drop a track after 15 processed frames unseen
+
+events:                               # [5]
+  camera_id: CAM_01
+  area_id: AREA_01
+  out_dir: outputs
+  save_snapshots: true
